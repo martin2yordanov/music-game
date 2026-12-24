@@ -572,7 +572,7 @@ function buildRingSprite(R, IR, edge, gap) {
 function renderStaffSVG(notes, selectedNote, pendingSwapNote, gamePhase, onNoteClick) {
   const container = document.createElement('div');
   if (notes.length === 0) {
-    container.innerHTML = '<div style="color:#555;font-size:10px;text-align:center;padding:10px;font-style:italic">Запиши ноти...</div>';
+    container.innerHTML = '<div style="color:#88aa88;font-size:12px;text-align:center;padding:10px;font-style:italic">Запиши ноти...</div>';
     return container;
   }
   const staffW = 160, LS = 7, staffTop = 12, notesPerLine = 5;
