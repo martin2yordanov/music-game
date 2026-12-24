@@ -64,7 +64,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #050f05; f
   margin-bottom: 48px; text-align: center;
 }
 .startNote {
-  position: absolute; bottom: 20px; color: #3a5a3a; font-size: 11px; text-align: center;
+  position: absolute; bottom: 20px; padding: 0 12px; color: #88aa88; font-size: 12px; line-height: 1.5; text-align: center;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -274,7 +274,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #050f05; f
 <div id="startScreen">
   <h1>🎵 Музикалното Оръдие</h1>
   <p>Образователна музикална игра на Ива Йорданова</p>
-  <div class="startNote">Изпрати линка по Viber и играй директно в браузъра</div>
+  <div class="startNote">Изпрати линка по Viber и играй директно в браузъра<br>Играта не събира данни: няма профил, бисквитки и проследяване.</div>
 </div>
 
 <!-- ═══════ DESKTOP GAME (hidden initially, exact copy of v8) ═══════ -->
@@ -697,6 +697,23 @@ document.getElementById('dBackBtn').addEventListener('click', () => {
 document.getElementById('mobileBackBtn').addEventListener('click', () => {
   if (mState.rafId) cancelAnimationFrame(mState.rafId);
   location.reload();
+});
+
+// An unexpected error stops the animation loop and leaves a frozen picture.
+// Say so once and offer a reload; the bar covers nothing the game needs.
+window.addEventListener('error', (e) => {
+  if (!e.error || document.getElementById('crashBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'crashBar';
+  bar.setAttribute('role', 'alert');
+  bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#3a0f0f;color:#ffd54f;font:16px Georgia,serif;text-align:center;padding:10px;';
+  bar.textContent = 'Нещо се обърка. ';
+  const btn = document.createElement('button');
+  btn.textContent = 'Презареди';
+  btn.style.cssText='min-height:44px;padding:0 20px;font-size:16px;cursor:pointer;background:#1a4a1a;color:#ffd54f;border:1px solid #ffd54f;border-radius:6px;';
+  btn.onclick = () => location.reload();
+  bar.appendChild(btn);
+  document.body.appendChild(bar);
 });
 
 // Warn on drastic resize (desktop only)
