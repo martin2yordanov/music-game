@@ -90,3 +90,20 @@ test('controls drawn as <div> or <canvas> have a role and a name', () => {
     assert.match(html, new RegExp(`<canvas id="${id}" role="img" aria-label="[^"]+"`), id);
   }
 });
+
+test('the 404 page is in Bulgarian, is not indexed and leads back to the game', () => {
+  const page = read('404.html');
+  assert.match(page, /<html lang="bg">/);
+  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.match(page, /<a href="\/">/);
+  assert.doesNotMatch(page, /https?:|<script/);
+});
+
+test('notes and tests are not published with the game', () => {
+  const ignored = read('.vercelignore').split('\n');
+  for (const name of ['tests', 'security', '*.md', 'greptile.json']) assert.ok(ignored.includes(name), name);
+});
+
+test('the start screen says that nothing is collected', () => {
+  assert.match(html, /Играта не събира данни/);
+});

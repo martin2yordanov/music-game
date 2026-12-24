@@ -29,7 +29,7 @@ test('page declares a favicon', () => {
 });
 
 test('every getElementById target exists in the HTML (or is created at runtime)', () => {
-  const created = new Set(['dAutoPlayBtn', 'mAutoPlayBtn', 'resizeWarnMsg']); // built dynamically
+  const created = new Set(['dAutoPlayBtn', 'mAutoPlayBtn', 'resizeWarnMsg', 'crashBar']); // built dynamically
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
   const refs = [...html.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
   const missing = refs.filter(r => !ids.has(r) && !created.has(r));

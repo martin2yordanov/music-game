@@ -1,0 +1,5 @@
+# Project notes and tests are for the repository, not for visitors.
+tests
+security
+*.md
+greptile.json

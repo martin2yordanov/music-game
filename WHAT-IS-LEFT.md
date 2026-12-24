@@ -1,6 +1,6 @@
 # Какво остава за мен
 
-Състояние към 20.12.2026 г. Играта е жива на https://music-game-iva.vercel.app/ —
+Състояние към 24.12.2026 г. Играта е жива на https://music-game-iva.vercel.app/ —
 един `index.html`, без сървър, без база, без акаунти, без бисквитки и без analytics.
 
 ## Какво е готово (в кода)
@@ -11,7 +11,10 @@
 - Икони (`icon.svg`, apple-touch-icon, 192/512) и `manifest.webmanifest`.
 - `robots.txt` и `sitemap.xml`.
 - Имена за екранен четец на стрелките и на игралното поле.
-- 27 теста (`node --test tests/*.mjs`).
+- Страница 404 на български; бележките и тестовете не се публикуват (`.vercelignore`).
+- При неочаквана грешка излиза лента с бутон „Презареди“ вместо замръзнала игра.
+- На началния екран пише, че играта не събира данни.
+- 30 теста (`node --test tests/*.mjs`).
 - `LICENSES.md` (няма чужди звуци, картинки, шрифтове или библиотеки) и
   `security/AUDIT_SUMMARY.md`.
 
@@ -43,6 +46,8 @@
 curl -sI https://music-game-iva.vercel.app/ | grep -iE "strict-transport|x-frame|nosniff|content-security"
 curl -s -o /dev/null -w "%{http_code}\n" https://music-game-iva.vercel.app/og.png       # 200
 curl -s -o /dev/null -w "%{http_code}\n" https://music-game-iva.vercel.app/robots.txt   # 200
+curl -s -o /dev/null -w "%{http_code}\n" https://music-game-iva.vercel.app/nyama        # 404
+curl -s -o /dev/null -w "%{http_code}\n" https://music-game-iva.vercel.app/CLAUDE.md    # 404
 ```
 
 ## Какво не е направено и защо
@@ -52,7 +57,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://music-game-iva.vercel.app/robot
   е малка, докато скриптът не се изнесе в отделен файл.
 - **Клавиатурно управление и мащабиране** (`user-scalable=no`) — играта се играе
   с мишка или пръст; промяната е решение за самата игра, не поправка.
-- **Политика за поверителност** — страницата не събира и не изпраща нищо, но
-  текст от твое име не съм писал. Ако играта стане публичен продукт, един ред
-  „не събираме данни“ с имейл за контакт е достатъчен.
+- **Отделна политика за поверителност** — страницата не събира и не изпраща нищо и
+  го казва на началния екран. Ако играта стане публичен продукт, трябва и име и
+  имейл за контакт; тях ги решаваш ти.
 - **Sentry / analytics** — нова услуга с акаунт.
